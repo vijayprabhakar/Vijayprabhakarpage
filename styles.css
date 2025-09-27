@@ -1,0 +1,241 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.7;
+    color: #3D3D3D;
+    background-color: #ffffff;
+    font-size: 16px;
+    font-weight: 300;
+    overflow-x: hidden;
+}
+
+/* Document container */
+.document {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 7.5vw;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+}
+
+/* Typography */
+.main-title {
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 200;
+    margin-bottom: 1rem;
+    letter-spacing: -0.03em;
+    color: #1D478E;
+    line-height: 0.9;
+}
+
+.subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: #666;
+    margin-bottom: 4rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+h2 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 200;
+    margin: 4rem 0 1.5rem 0;
+    letter-spacing: -0.02em;
+    color: #1D478E;
+    line-height: 1.1;
+}
+
+p {
+    font-size: clamp(1rem, 2vw, 1.1rem);
+    margin-bottom: 2rem;
+    text-align: left;
+    font-weight: 300;
+    line-height: 1.8;
+}
+
+/* Introduction section */
+.intro {
+    margin-bottom: 6rem;
+    padding-bottom: 4rem;
+    border-bottom: 1px solid rgba(29, 71, 142, 0.1);
+}
+
+.intro p {
+    font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+    line-height: 1.8;
+    color: #3D3D3D;
+    margin-bottom: 2.5rem;
+    max-width: 800px;
+}
+
+/* Navigation links */
+.nav-link {
+    color: #1D478E;
+    text-decoration: none;
+    position: relative;
+    display: inline-block;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    font-weight: 200;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: -4px;
+    left: 0;
+    background: linear-gradient(90deg, #1D478E, #3D3D3D);
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    opacity: 0;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+    opacity: 1;
+    animation: subtleGlow 1s ease-in-out infinite alternate;
+}
+
+@keyframes subtleGlow {
+    0% { opacity: 0.7; transform: scaleX(1); }
+    100% { opacity: 1; transform: scaleX(1.02); }
+}
+
+.nav-link:hover {
+    color: #1D478E;
+    cursor: pointer;
+    transform: translateY(-2px);
+    letter-spacing: 0.01em;
+}
+
+.nav-link:active {
+    transform: translateY(-1px) scale(0.99);
+    transition: transform 0.15s ease;
+}
+
+/* Navigation section */
+.navigation {
+    margin-top: 3rem;
+}
+
+.navigation h2 {
+    margin-top: 5rem;
+    margin-bottom: 1rem;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.navigation h2:first-child {
+    margin-top: 0;
+}
+
+.navigation p {
+    color: #666;
+    font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+    margin-bottom: 3rem;
+    padding-left: 0;
+    font-weight: 300;
+    max-width: 600px;
+}
+
+/* Footer */
+.document-footer {
+    margin-top: 8rem;
+    padding-top: 4rem;
+    border-top: 1px solid rgba(29, 71, 142, 0.1);
+    text-align: center;
+}
+
+.document-footer p {
+    color: #999;
+    font-size: clamp(0.9rem, 1.5vw, 1rem);
+    margin-bottom: 1rem;
+    text-align: center;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+}
+
+/* Enhanced responsive design */
+@media (max-width: 768px) {
+    .document {
+        padding: 5vw;
+    }
+
+    .navigation h2 {
+        margin-top: 3rem;
+    }
+
+    .document-footer {
+        margin-top: 5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .document {
+        padding: 8vw 6vw;
+    }
+
+    .main-title {
+        line-height: 0.85;
+        margin-bottom: 1.5rem;
+    }
+
+    .subtitle {
+        margin-bottom: 3rem;
+    }
+
+    .intro {
+        margin-bottom: 4rem;
+        padding-bottom: 3rem;
+    }
+}
+
+/* Smooth scrolling and animations */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Entrance animations */
+.document {
+    animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Print styles */
+@media print {
+    body {
+        background: white;
+        color: #000;
+    }
+
+    .nav-link {
+        text-decoration: underline;
+        color: #000;
+    }
+
+    .nav-link::after {
+        display: none;
+    }
+
+    .document {
+        background: white;
+        animation: none;
+    }
+}
